@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maker's Labs ASBL — Building Tomorrow's Innovators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #2BB5B2;
+            --teal-dark: #1E8E8B;
+            --teal-light: #E6F7F7;
+            --teal-glow: rgba(43, 181, 178, 0.15);
+            --purple: #7C5CFC;
+            --purple-dark: #6344E0;
+            --purple-light: #F0ECFF;
+            --green: #8DC63F;
+            --green-dark: #6FA030;
+            --green-light: #F0F9E4;
+            --dark: #1A2A3A;
+            --dark-soft: #2C3E50;
+            --gray: #6B7C8D;
+            --gray-light: #A0B0BC;
+            --bg: #FAFCFD;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(26, 42, 58, 0.06);
+            --shadow-md: 0 4px 20px rgba(26, 42, 58, 0.08);
+            --shadow-lg: 0 8px 40px rgba(26, 42, 58, 0.12);
+            --shadow-xl: 0 16px 60px rgba(26, 42, 58, 0.15);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--dark);
+            background: var(--bg);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(43, 181, 178, 0.1);
+            padding: 0 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .nav-logo-text {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-soft);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--teal);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-toggle {
+            display: flex;
+            background: var(--teal-light);
+            border-radius: 50px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--teal-dark);
+        }
+
+        .lang-btn.active {
+            background: var(--teal);
+            color: white;
+            box-shadow: 0 2px 8px rgba(43, 181, 178, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark);
+            margin: 6px 0;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 2rem 80px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--teal-light) 50%, var(--green-light) 100%);
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+        }
+
+        .hero-shape-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--teal);
+            top: -200px;
+            right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--purple);
+            bottom: -100px;
+            left: -100px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        .hero-shape-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--green);
+            top: 50%;
+            left: 50%;
+            animation: float 18s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 2px solid var(--teal);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--teal-dark);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-badge .emoji {
+            font-size: 1.1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--teal), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 .highlight-purple {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(43, 181, 178, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(43, 181, 178, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--teal-dark);
+            border: 2px solid var(--teal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: var(--teal-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-enroll {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 92, 252, 0.35);
+        }
+
+        .btn-enroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(124, 92, 252, 0.45);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-logo-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-logo-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .hero-logo-container img {
+            width: 320px;
+            height: auto;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 10px 30px rgba(43, 181, 178, 0.2));
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(43, 181, 178, 0.15);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--teal);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 100px 2rem;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== MISSION ===== */
+        .mission {
+            background: var(--white);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .mission-text h2 .highlight {
+            color: var(--teal);
+        }
+
+        .mission-paragraph {
+            font-size: 1.05rem;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-paragraph.emphasis {
+            font-size: 1.1rem;
+            color: var(--dark-soft);
+            font-weight: 600;
+            border-left: 4px solid var(--teal);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: var(--bg);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .value-icon.teal { background: var(--teal-light); }
+        .value-icon.purple { background: var(--purple-light); }
+        .value-icon.green { background: var(--green-light); }
+
+        .value-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .value-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .mission-visual {
+            position: relative;
+        }
+
+        .mission-image-card {
+            background: linear-gradient(135deg, var(--teal-light), var(--green-light));
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-image-card .big-emoji {
+            font-size: 8rem;
+            display: block;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .mission-image-card .caption {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--teal-dark);
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            animation: floatBadge 6s ease-in-out infinite;
+        }
+
+        .floating-badge.top-right {
+            top: -20px;
+            right: -20px;
+            color: var(--green-dark);
+        }
+
+        .floating-badge.bottom-left {
+            bottom: -20px;
+            left: -20px;
+            color: var(--purple-dark);
+            animation-delay: -3s;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== PROGRAMS ===== */
+        .programs {
+            background: var(--bg);
+        }
+
+        .program-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .program-tab {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid var(--teal);
+            background: var(--white);
+            color: var(--teal-dark);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .program-tab.active, .program-tab:hover {
+            background: var(--teal);
+            color: white;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s;
+            border: 1px solid rgba(43, 181, 178, 0.08);
+        }
+
+        .program-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .program-card-header {
+            padding: 2rem 2rem 1rem;
+            position: relative;
+        }
+
+        .program-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .program-card-icon.teal-bg { background: var(--teal-light); }
+        .program-card-icon.purple-bg { background: var(--purple-light); }
+        .program-card-icon.green-bg { background: var(--green-light); }
+
+        .program-code {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .program-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .program-card-body {
+            padding: 0 2rem 1.5rem;
+        }
+
+        .program-card-body p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .program-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+            background: var(--bg);
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .program-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+        }
+
+        .skill-tag.purple { background: var(--purple-light); color: var(--purple-dark); }
+        .skill-tag.green { background: var(--green-light); color: var(--green-dark); }
+
+        .program-card-footer {
+            padding: 1rem 2rem 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .program-price {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--teal);
+        }
+
+        .program-price span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .program-card-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+        }
+
+        /* ===== WHY LUXEMBOURG ===== */
+        .why-lux {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-lux::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .why-lux .section-tag { color: var(--purple-light); }
+        .why-lux .section-title { color: white; }
+        .why-lux .section-subtitle { color: rgba(255,255,255,0.8); }
+
+        .why-lux-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-lux-paragraph {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: rgba(255,255,255,0.92);
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s;
+        }
+
+        .impact-card:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-4px);
+        }
+
+        .impact-card .emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-card p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.6;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works {
+            background: var(--white);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 48px;
+            left: 12%;
+            right: 12%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--purple), var(--green), var(--teal));
+            border-radius: 3px;
+            z-index: 0;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--teal-light);
+        }
+
+        .step-card h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== AGES ===== */
+        .ages {
+            background: var(--bg);
+        }
+
+        .ages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .age-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(43, 181, 178, 0.08);
+            transition: all 0.3s;
+        }
+
+        .age-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .age-range {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--teal);
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .age-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .age-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .age-courses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .age-course-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+        }
+
+        /* ===== EQUIPMENT ===== */
+        .equipment {
+            background: var(--white);
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .equip-card {
+            background: var(--bg);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .equip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .equip-card .emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .equip-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .equip-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== SAFETY ===== */
+        .safety {
+            background: var(--green-light);
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .safety-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .safety-card .emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .safety-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            text-align: center;
+            padding: 70px 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -15%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 2rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-form input[type="email"] {
+            padding: 14px 24px;
+            border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 340px;
+            max-width: 100%;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form input[type="email"]::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .newsletter-form input[type="email"]:focus {
+            border-color: white;
+            background: rgba(255,255,255,0.25);
+        }
+
+        .newsletter-form .btn-newsletter {
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            background: var(--white);
+            color: var(--purple-dark);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .newsletter-form .btn-newsletter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            text-align: center;
+            padding: 80px 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta .btn-primary {
+            background: var(--white);
+            color: var(--teal-dark);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            padding: 60px 2rem 30px;
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .social-link:hover {
+            background: var(--teal);
+            border-color: var(--teal);
+            transform: translateY(-3px);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: rgba(255,255,255,0.8);
+        }
+
+        .social-link:hover svg {
+            fill: white;
+        }
+
+        .social-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .footer h4 {
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer ul li a:hover {
+            color: var(--teal);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: var(--teal);
+            text-decoration: none;
+        }
+
+        /* ===== DEMO BANNER ===== */
+        .demo-banner {
+            background: linear-gradient(90deg, var(--purple), var(--purple-dark));
+            color: white;
+            text-align: center;
+            padding: 10px 2rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .demo-banner .emoji { margin: 0 4px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { max-width: 100%; }
+            .hero-visual { order: -1; }
+            .hero-logo-container { width: 280px; height: 280px; }
+            .hero-logo-container img { width: 220px; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .mission-grid { grid-template-columns: 1fr; }
+            .impact-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-container { grid-template-columns: repeat(2, 1fr); }
+            .steps-container::before { display: none; }
+            .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .programs-grid { grid-template-columns: 1fr; }
+            .ages-grid { grid-template-columns: 1fr; }
+            .equipment-grid { grid-template-columns: 1fr 1fr; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .steps-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 1rem; }
+            .safety-grid { grid-template-columns: 1fr; }
+            .newsletter-form input[type="email"] { width: 100%; }
+            .program-card-footer { flex-direction: column; align-items: flex-start; }
+            .program-card-actions { width: 100%; }
+            .program-card-actions .btn { flex: 1; justify-content: center; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-text">Maker's Labs</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#mission" data-en="Our Mission" data-fr="Notre Mission">Our Mission</a></li>
+                <li><a href="#programs" data-en="Programs" data-fr="Programmes">Programs</a></li>
+                <li><a href="#why-lux" data-en="Why Luxembourg" data-fr="Pourquoi le Luxembourg">Why Luxembourg</a></li>
+                <li><a href="#safety" data-en="Safety" data-fr="Sécurité">Safety</a></li>
+                <li><a href="#contact" data-en="Contact" data-fr="Contact">Contact</a></li>
+                <li>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+                        <button class="lang-btn" onclick="setLang('fr')">FR</button>
+                    </div>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobile()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+            <div class="hero-shape hero-shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="emoji">🇱🇺</span>
+                    <span data-en="Non-Profit ASBL — Luxembourg" data-fr="ASBL à but non lucratif — Luxembourg">Non-Profit ASBL — Luxembourg</span>
+                </div>
+                <h1>
+                    <span data-en="Empowering Young" data-fr="Donner aux jeunes">Empowering Young</span><br>
+                    <span class="highlight" data-en="Makers" data-fr="Makers">Makers</span>
+                    <span data-en=" to Build the " data-fr=" le pouvoir de construire le "> to Build the </span><br>
+                    <span class="highlight-purple" data-en="Future" data-fr="Futur">Future</span>
+                </h1>
+                <p class="hero-description" data-en="A hands-on makerspace where kids aged 10–18 learn 3D printing, electronics, robotics, drone engineering, and sustainability — through real projects that spark creativity and build tomorrow's skills." data-fr="Un espace maker pratique où les jeunes de 10 à 18 ans apprennent l'impression 3D, l'électronique, la robotique, l'ingénierie de drones et la durabilité — à travers des projets réels qui stimulent la créativité et construisent les compétences de demain.">
+                    A hands-on makerspace where kids aged 10–18 learn 3D printing, electronics, robotics, drone engineering, and sustainability — through real projects that spark creativity and build tomorrow's skills.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#programs" class="btn btn-primary" data-en="🚀 Explore Programs" data-fr="🚀 Découvrir les Programmes">🚀 Explore Programs</a>
+                    <a href="#mission" class="btn btn-secondary" data-en="💡 Our Mission" data-fr="💡 Notre Mission">💡 Our Mission</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label" data-en="Programs" data-fr="Programmes">Programs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10–18</div>
+                        <div class="stat-label" data-en="Age Range" data-fr="Tranche d'Âge">Age Range</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">120h+</div>
+                        <div class="stat-label" data-en="Of Learning" data-fr="D'Apprentissage">Of Learning</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label" data-en="Hands-On" data-fr="Pratique">Hands-On</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-logo-container">
+                    <div class="hero-logo-bg"></div>
+                    <img src="logo.png" alt="Maker's Labs Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;font-size:6rem;position:relative;z-index:2&quot;>🔧🌱🚀</div>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="mission" id="mission">
+        <div class="section-container">
+            <div class="mission-grid">
+                <div class="mission-text">
+                    <div class="section-tag">
+                        <span>💡</span>
+                        <span data-en="OUR MISSION" data-fr="NOTRE MISSION">OUR MISSION</span>
+                    </div>
+                    <h2>
+                        <span data-en="Every Child Deserves to " data-fr="Chaque Enfant Mérite de ">Every Child Deserves to </span>
+                        <span class="highlight" data-en="Create, Innovate & Build" data-fr="Créer, Innover & Construire">Create, Innovate & Build</span>
+                    </h2>
+                    <p class="mission-paragraph" data-en="In Luxembourg, young people are surrounded by technology — yet very few have the opportunity to truly understand how it works, let alone build it themselves. While our country leads in digital innovation and economic growth, there is a striking gap: accessible, advanced, and genuinely fun STEM programs for children and teenagers remain rare." data-fr="Au Luxembourg, les jeunes sont entourés de technologie — pourtant très peu ont l'opportunité de vraiment comprendre comment elle fonctionne, et encore moins de la construire eux-mêmes. Alors que notre pays est leader en innovation numérique et en croissance économique, il existe un écart frappant : les programmes STEM accessibles, avancés et véritablement amusants pour les enfants et adolescents restent rares.">
+                        In Luxembourg, young people are surrounded by technology — yet very few have the opportunity to truly understand how it works, let alone build it themselves. While our country leads in digital innovation and economic growth, there is a striking gap: accessible, advanced, and genuinely fun STEM programs for children and teenagers remain rare.
+                    </p>
+                    <p class="mission-paragraph emphasis" data-en="Too many kids spend their weekends and free time consuming technology instead of creating it. They scroll, watch, and play — but rarely get the chance to design a 3D-printed invention, solder a circuit, program a robot, or build a drone from scratch. These aren't just hobbies — they are the foundational skills of the future economy." data-fr="Trop d'enfants passent leurs week-ends et leur temps libre à consommer la technologie au lieu de la créer. Ils scrollent, regardent et jouent — mais ont rarement la chance de concevoir une invention imprimée en 3D, de souder un circuit, de programmer un robot ou de construire un drone de zéro. Ce ne sont pas de simples loisirs — ce sont les compétences fondamentales de l'économie de demain.">
+                        Too many kids spend their weekends and free time consuming technology instead of creating it. They scroll, watch, and play — but rarely get the chance to design a 3D-printed invention, solder a circuit, program a robot, or build a drone from scratch. These aren't just hobbies — they are the foundational skills of the future economy.
+                    </p>
+                    <p class="mission-paragraph" data-en="Maker's Labs ASBL was born from a simple belief: that every child in Luxembourg — regardless of background — should have access to world-class maker education. We combine cutting-edge technology (professional 3D printers, microcontrollers, drone kits, recycling equipment) with a warm, supportive, project-based learning environment where mistakes are celebrated as part of the creative process." data-fr="Maker's Labs ASBL est née d'une conviction simple : chaque enfant au Luxembourg — quel que soit son origine — devrait avoir accès à une éducation maker de classe mondiale. Nous combinons une technologie de pointe (imprimantes 3D professionnelles, microcontrôleurs, kits de drones, équipements de recyclage) avec un environnement d'apprentissage chaleureux, bienveillant et basé sur des projets où les erreurs sont célébrées comme faisant partie du processus créatif.">
+                        Maker's Labs ASBL was born from a simple belief: that every child in Luxembourg — regardless of background — should have access to world-class maker education. We combine cutting-edge technology (professional 3D printers, microcontrollers, drone kits, recycling equipment) with a warm, supportive, project-based learning environment where mistakes are celebrated as part of the creative process.
+                    </p>
+                    <p class="mission-paragraph" data-en="By investing in Maker's Labs, Luxembourg invests in its own future — nurturing the next generation of engineers, designers, environmental thinkers, and innovators who will keep our country at the forefront of European progress. These kids won't just use the future — they'll build it. 🌱" data-fr="En investissant dans Maker's Labs, le Luxembourg investit dans son propre avenir — en formant la prochaine génération d'ingénieurs, de designers, de penseurs environnementaux et d'innovateurs qui maintiendront notre pays à l'avant-garde du progrès européen. Ces enfants ne se contenteront pas d'utiliser le futur — ils le construiront. 🌱">
+                        By investing in Maker's Labs, Luxembourg invests in its own future — nurturing the next generation of engineers, designers, environmental thinkers, and innovators who will keep our country at the forefront of European progress. These kids won't just use the future — they'll build it. 🌱
+                    </p>
+                    <div class="mission-values">
+                        <div class="value-card">
+                            <div class="value-icon teal">🔧</div>
+                            <div>
+                                <h4 data-en="Learn by Doing" data-fr="Apprendre en Faisant">Learn by Doing</h4>
+                                <p data-en="100% hands-on, project-based learning" data-fr="100% pratique, apprentissage par projets">100% hands-on, project-based learning</p>
+                            </div>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon purple">🌍</div>
+                            <div>
+                                <h4 data-en="Sustainability First" data-fr="Durabilité d'Abord">Sustainability First</h4>
+                                <p data-en="Recycling, circular economy, eco-design" data-fr="Recyclage, économie circulaire, éco-conception">Recycling, circular economy, eco-design</p>
+                            </div>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon green">🤝</div>
+                            <div>
+                                <h4 data-en="Inclusive Access" data-fr="Accès Inclusif">Inclusive Access</h4>
+                                <p data-en="Non-profit, accessible to all backgrounds" data-fr="Non lucratif, accessible à tous">Non-profit, accessible to all backgrounds</p>
+                            </div>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon teal">🛡️</div>
+                            <div>
+                                <h4 data-en="Safety Certified" data-fr="Sécurité Certifiée">Safety Certified</h4>
+                                <p data-en="Professional protocols at every session" data-fr="Protocoles professionnels à chaque session">Professional protocols at every session</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-visual">
+                    <div class="mission-image-card">
+                        <span class="big-emoji">🧑‍🔬</span>
+                        <div class="caption" data-en="From Consumers to Creators" data-fr="De Consommateurs à Créateurs">From Consumers to Creators</div>
+                        <div class="floating-badge top-right">
+                            <span>🌱</span>
+                            <span data-en="Eco-Friendly" data-fr="Éco-Responsable">Eco-Friendly</span>
+                        </div>
+                        <div class="floating-badge bottom-left">
+                            <span>⭐</span>
+                            <span data-en="Ages 10–18" data-fr="10–18 ans">Ages 10–18</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="programs" id="programs">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <span>📚</span>
+                    <span data-en="OUR PROGRAMS" data-fr="NOS PROGRAMMES">OUR PROGRAMS</span>
+                </div>
+                <h2 class="section-title" data-en="Courses & Workshops" data-fr="Cours & Ateliers">Courses & Workshops</h2>
+                <p class="section-subtitle" data-en="From beginner-friendly 3D printing to advanced drone engineering — every program is designed to be challenging, fun, and deeply hands-on." data-fr="De l'impression 3D pour débutants à l'ingénierie avancée de drones — chaque programme est conçu pour être stimulant, amusant et profondément pratique.">From beginner-friendly 3D printing to advanced drone engineering — every program is designed to be challenging, fun, and deeply hands-on.</p>
+            </div>
+
+            <div class="program-tabs">
+                <button class="program-tab active" data-en="All Programs" data-fr="Tous les Programmes">All Programs</button>
+                <button class="program-tab" data-en="🖨️ 3D Printing" data-fr="🖨️ Impression 3D">🖨️ 3D Printing</button>
+                <button class="program-tab" data-en="⚡ Electronics" data-fr="⚡ Électronique">⚡ Electronics</button>
+                <button class="program-tab" data-en="🤖 Robotics" data-fr="🤖 Robotique">🤖 Robotics</button>
+                <button class="program-tab" data-en="🌍 Sustainability" data-fr="🌍 Durabilité">🌍 Sustainability</button>
+            </div>
+
+            <div class="programs-grid">
+
+                <!-- C1 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon teal-bg">🖨️</div>
+                        <span class="program-code">C1</span>
+                        <h3 data-en="3D Printing for Young Makers" data-fr="Impression 3D pour Jeunes Makers">3D Printing for Young Makers</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Learn to design, prepare, and print your own 3D objects. From first print to troubleshooting — become a confident maker!" data-fr="Apprenez à concevoir, préparer et imprimer vos propres objets 3D. Du premier print au dépannage — devenez un maker confiant !">Learn to design, prepare, and print your own 3D objects. From first print to troubleshooting — become a confident maker!</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 12 Classes" data-fr="📅 12 Cours">📅 12 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="⏱️ 120 min/class" data-fr="⏱️ 120 min/cours">⏱️ 120 min/class</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">TinkerCAD</span>
+                            <span class="skill-tag purple">Fusion 360</span>
+                            <span class="skill-tag green">Bambu Studio</span>
+                            <span class="skill-tag">PLA/PETG/TPU</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C1%20-%203D%20Printing%20for%20Young%20Makers&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C1%20-%203D%20Printing%20for%20Young%20Makers%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C2 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon purple-bg">📐</div>
+                        <span class="program-code">C2</span>
+                        <h3 data-en="Fusion 360 for 3D Printing" data-fr="Fusion 360 pour l'Impression 3D">Fusion 360 for 3D Printing</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Master professional CAD design with Autodesk Fusion 360. Create precise, parametric models and bring them to life through 3D printing." data-fr="Maîtrisez la conception CAO professionnelle avec Autodesk Fusion 360. Créez des modèles paramétriques précis et donnez-leur vie grâce à l'impression 3D.">Master professional CAD design with Autodesk Fusion 360. Create precise, parametric models and bring them to life through 3D printing.</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 12 Classes" data-fr="📅 12 Cours">📅 12 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="⏱️ 120 min/class" data-fr="⏱️ 120 min/cours">⏱️ 120 min/class</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">Fusion 360</span>
+                            <span class="skill-tag purple">Parametric Design</span>
+                            <span class="skill-tag green">Assemblies</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C2%20-%20Fusion%20360%20for%203D%20Printing&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C2%20-%20Fusion%20360%20for%203D%20Printing%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C3 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon green-bg">🎨</div>
+                        <span class="program-code">C3</span>
+                        <h3 data-en="Graphic Design for 3D Printing" data-fr="Design Graphique pour l'Impression 3D">Graphic Design for 3D Printing</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Bridge graphic design and 3D printing! Learn color theory, typography, logo design, lithophanes, and multi-color printing techniques." data-fr="Faites le pont entre le design graphique et l'impression 3D ! Apprenez la théorie des couleurs, la typographie, le design de logos, les lithophanes et les techniques d'impression multicolore.">Bridge graphic design and 3D printing! Learn color theory, typography, logo design, lithophanes, and multi-color printing techniques.</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 12 Classes" data-fr="📅 12 Cours">📅 12 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="⏱️ 120 min/class" data-fr="⏱️ 120 min/cours">⏱️ 120 min/class</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag purple">Lithophanes</span>
+                            <span class="skill-tag green">Multi-Color</span>
+                            <span class="skill-tag">SVG to STL</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€400 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C3%20-%20Graphic%20Design%20for%203D%20Printing&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C3%20-%20Graphic%20Design%20for%203D%20Printing%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C4 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon teal-bg">🚁</div>
+                        <span class="program-code">C4</span>
+                        <h3 data-en="Drone Building & A1/A3 License" data-fr="Construction de Drone & Licence A1/A3">Drone Building & A1/A3 License</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Build your own drone from scratch! Design the frame, solder electronics, configure flight software, learn to fly, and prepare for the EU A1/A3 pilot license." data-fr="Construisez votre propre drone de zéro ! Concevez le châssis, soudez l'électronique, configurez le logiciel de vol, apprenez à piloter et préparez la licence pilote EU A1/A3.">Build your own drone from scratch! Design the frame, solder electronics, configure flight software, learn to fly, and prepare for the EU A1/A3 pilot license.</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 12 Classes" data-fr="📅 12 Cours">📅 12 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 16–18" data-fr="👤 16–18 ans">👤 Ages 16–18</span>
+                            <span class="meta-tag" data-en="🎁 Drone Kit Included" data-fr="🎁 Kit Drone Inclus">🎁 Drone Kit Included</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">Soldering</span>
+                            <span class="skill-tag purple">Betaflight</span>
+                            <span class="skill-tag green">EU Regulations</span>
+                            <span class="skill-tag">Flight Skills</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€700 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C4%20-%20Drone%20Building%20%26%20A1%2FA3%20License&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C4%20-%20Drone%20Building%20%26%20A1%2FA3%20License%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C5 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon purple-bg">⚙️</div>
+                        <span class="program-code">C5</span>
+                        <h3 data-en="Fusion 360 Advanced" data-fr="Fusion 360 Avancé">Fusion 360 Advanced</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Go deeper into professional CAD: parametric variables, revolve, sweep, loft, multi-component assemblies with joints, and design for manufacturing." data-fr="Allez plus loin dans la CAO professionnelle : variables paramétriques, révolution, balayage, lissage, assemblages multi-composants avec joints et conception pour la fabrication.">Go deeper into professional CAD: parametric variables, revolve, sweep, loft, multi-component assemblies with joints, and design for manufacturing.</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 12 Classes" data-fr="📅 12 Cours">📅 12 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="📋 C2 Recommended" data-fr="📋 C2 Recommandé">📋 C2 Recommended</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">Parametric</span>
+                            <span class="skill-tag purple">Assemblies</span>
+                            <span class="skill-tag green">Joints & Motion</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C5%20-%20Fusion%20360%20Advanced&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C5%20-%20Fusion%20360%20Advanced%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C6 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon green-bg">♻️</div>
+                        <span class="program-code">C6</span>
+                        <h3 data-en="Plastic Recycling & Sustainability" data-fr="Recyclage Plastique & Durabilité">Plastic Recycling & Sustainability</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Transform plastic waste into 3D printing filament! Learn the full recycling pipeline — sorting, shredding, extruding — and print with 100% recycled material." data-fr="Transformez les déchets plastiques en filament d'impression 3D ! Apprenez le pipeline complet de recyclage — tri, broyage, extrusion — et imprimez avec du matériau 100% recyclé.">Transform plastic waste into 3D printing filament! Learn the full recycling pipeline — sorting, shredding, extruding — and print with 100% recycled material.</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 12 Classes" data-fr="📅 12 Cours">📅 12 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="🌍 Circular Economy" data-fr="🌍 Économie Circulaire">🌍 Circular Economy</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">Recycling</span>
+                            <span class="skill-tag purple">Extrusion</span>
+                            <span class="skill-tag green">Sustainability</span>
+                            <span class="skill-tag">Material Science</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€500 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C6%20-%20Plastic%20Recycling%20%26%20Sustainability&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C6%20-%20Plastic%20Recycling%20%26%20Sustainability%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- W1 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon teal-bg">⚡</div>
+                        <span class="program-code">W1</span>
+                        <h3 data-en="Simplified Electronics Workshop" data-fr="Atelier Électronique Simplifiée">Simplified Electronics Workshop</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="From simple LED circuits to sensor-based interactive projects. Learn circuits, components, Arduino programming, and combine electronics with 3D printed enclosures." data-fr="Des circuits LED simples aux projets interactifs à base de capteurs. Apprenez les circuits, les composants, la programmation Arduino et combinez l'électronique avec des boîtiers imprimés en 3D.">From simple LED circuits to sensor-based interactive projects. Learn circuits, components, Arduino programming, and combine electronics with 3D printed enclosures.</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 8 Classes" data-fr="📅 8 Cours">📅 8 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="🎁 Kit Included" data-fr="🎁 Kit Inclus">🎁 Kit Included</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">Arduino</span>
+                            <span class="skill-tag purple">Circuits</span>
+                            <span class="skill-tag green">Sensors</span>
+                            <span class="skill-tag">Soldering</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20W1%20-%20Simplified%20Electronics%20Workshop&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20W1%20-%20Simplified%20Electronics%20Workshop.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- W2 -->
+                <div class="program-card fade-in">
+                    <div class="program-card-header">
+                        <div class="program-card-icon purple-bg">🤖</div>
+                        <span class="program-code">W2</span>
+                        <h3 data-en="AI Desk Robot Build" data-fr="Construction Robot IA de Bureau">AI Desk Robot Build</h3>
+                    </div>
+                    <div class="program-card-body">
+                        <p data-en="Design and build a personal AI-powered desk robot with a screen face, sensors, and servo-driven movement. Explore AI ethics, state machines, and creative robotics!" data-fr="Concevez et construisez un robot de bureau personnel alimenté par l'IA avec un visage-écran, des capteurs et des mouvements par servomoteurs. Explorez l'éthique de l'IA, les machines à états et la robotique créative !">Design and build a personal AI-powered desk robot with a screen face, sensors, and servo-driven movement. Explore AI ethics, state machines, and creative robotics!</p>
+                        <div class="program-meta">
+                            <span class="meta-tag" data-en="📅 8 Classes" data-fr="📅 8 Cours">📅 8 Classes</span>
+                            <span class="meta-tag" data-en="👤 Ages 10–15" data-fr="👤 10–15 ans">👤 Ages 10–15</span>
+                            <span class="meta-tag" data-en="🎁 Robot Kit Included" data-fr="🎁 Kit Robot Inclus">🎁 Robot Kit Included</span>
+                        </div>
+                        <div class="program-skills">
+                            <span class="skill-tag">AI Concepts</span>
+                            <span class="skill-tag purple">ESP32</span>
+                            <span class="skill-tag green">3D Printing</span>
+                            <span class="skill-tag">AI Ethics</span>
+                        </div>
+                    </div>
+                    <div class="program-card-footer">
+                        <div class="program-price">€400 <span data-en="/student" data-fr="/élève">/student</span></div>
+                        <div class="program-card-actions">
+                            <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
+                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20W2%20-%20AI%20Desk%20Robot%20Build&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20W2%20-%20AI%20Desk%20Robot%20Build%20workshop.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY LUXEMBOURG -->
+    <section class="why-lux" id="why-lux">
+        <div class="section-container why-lux-content">
+            <div class="section-header">
+                <div class="section-tag">
+                    <span>🇱🇺</span>
+                    <span data-en="WHY LUXEMBOURG NEEDS THIS" data-fr="POURQUOI LE LUXEMBOURG EN A BESOIN">WHY LUXEMBOURG NEEDS THIS</span>
+                </div>
+                <h2 class="section-title" data-en="Investing in Tomorrow's Innovators" data-fr="Investir dans les Innovateurs de Demain">Investing in Tomorrow's Innovators</h2>
+            </div>
+            <p class="why-lux-paragraph" data-en="Luxembourg is a beacon of innovation in Europe — home to world-class technology companies, a thriving startup ecosystem, and a government committed to digital transformation. Yet when it comes to hands-on STEM education for young people, there is a gap that needs filling. Children and teenagers in Luxembourg deserve more than passive screen time — they deserve the chance to build, create, and innovate with real tools and real technology. Maker's Labs fills this gap by providing a safe, inspiring, and professionally equipped makerspace where young minds transform from technology consumers into technology creators. Every drone built, every circuit soldered, every recycled filament extruded is a step toward a more innovative, sustainable, and skilled Luxembourg." data-fr="Le Luxembourg est un phare d'innovation en Europe — abritant des entreprises technologiques de classe mondiale, un écosystème de startups florissant et un gouvernement engagé dans la transformation numérique. Pourtant, en matière d'éducation STEM pratique pour les jeunes, il existe un vide à combler. Les enfants et adolescents au Luxembourg méritent plus que du temps d'écran passif — ils méritent la chance de construire, créer et innover avec de vrais outils et de vraies technologies. Maker's Labs comble ce vide en offrant un espace maker sûr, inspirant et professionnellement équipé où les jeunes esprits passent de consommateurs de technologie à créateurs de technologie. Chaque drone construit, chaque circuit soudé, chaque filament recyclé extrudé est un pas vers un Luxembourg plus innovant, durable et compétent.">
+                Luxembourg is a beacon of innovation in Europe — home to world-class technology companies, a thriving startup ecosystem, and a government committed to digital transformation. Yet when it comes to hands-on STEM education for young people, there is a gap that needs filling. Children and teenagers in Luxembourg deserve more than passive screen time — they deserve the chance to build, create, and innovate with real tools and real technology. Maker's Labs fills this gap by providing a safe, inspiring, and professionally equipped makerspace where young minds transform from technology consumers into technology creators. Every drone built, every circuit soldered, every recycled filament extruded is a step toward a more innovative, sustainable, and skilled Luxembourg.
+            </p>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <span class="emoji">🧠</span>
+                    <h4 data-en="Future-Ready Skills" data-fr="Compétences d'Avenir">Future-Ready Skills</h4>
+                    <p data-en="CAD, programming, electronics, and AI — the skills employers will demand in 2030 and beyond" data-fr="CAO, programmation, électronique et IA — les compétences que les employeurs exigeront en 2030 et au-delà">CAD, programming, electronics, and AI — the skills employers will demand in 2030 and beyond</p>
+                </div>
+                <div class="impact-card">
+                    <span class="emoji">🌱</span>
+                    <h4 data-en="Environmental Leaders" data-fr="Leaders Environnementaux">Environmental Leaders</h4>
+                    <p data-en="Teaching circular economy and sustainability through hands-on plastic recycling and eco-design" data-fr="Enseigner l'économie circulaire et la durabilité à travers le recyclage pratique du plastique et l'éco-conception">Teaching circular economy and sustainability through hands-on plastic recycling and eco-design</p>
+                </div>
+                <div class="impact-card">
+                    <span class="emoji">🤝</span>
+                    <h4 data-en="Social Inclusion" data-fr="Inclusion Sociale">Social Inclusion</h4>
+                    <p data-en="Non-profit model ensuring access for all children regardless of socioeconomic background" data-fr="Modèle non lucratif garantissant l'accès à tous les enfants quel que soit leur milieu socio-économique">Non-profit model ensuring access for all children regardless of socioeconomic background</p>
+                </div>
+                <div class="impact-card">
+                    <span class="emoji">🚀</span>
+                    <h4 data-en="Innovation Pipeline" data-fr="Pipeline d'Innovation">Innovation Pipeline</h4>
+                    <p data-en="Building Luxembourg's next generation of engineers, designers, and entrepreneurs from age 10" data-fr="Former la prochaine génération d'ingénieurs, designers et entrepreneurs du Luxembourg dès 10 ans">Building Luxembourg's next generation of engineers, designers, and entrepreneurs from age 10</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <span>🎯</span>
+                    <span data-en="HOW IT WORKS" data-fr="COMMENT ÇA MARCHE">HOW IT WORKS</span>
+                </div>
+                <h2 class="section-title" data-en="From Curious to Confident in 4 Steps" data-fr="De Curieux à Confiant en 4 Étapes">From Curious to Confident in 4 Steps</h2>
+            </div>
+            <div class="steps-container">
+                <div class="step-card fade-in">
+                    <div class="step-number">🔍</div>
+                    <h4 data-en="1. Explore" data-fr="1. Explorer">1. Explore</h4>
+                    <p data-en="Browse our programs and find the perfect fit for your child's interests and age group" data-fr="Parcourez nos programmes et trouvez celui qui correspond aux intérêts et à l'âge de votre enfant">Browse our programs and find the perfect fit for your child's interests and age group</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">📝</div>
+                    <h4 data-en="2. Enroll" data-fr="2. S'inscrire">2. Enroll</h4>
+                    <p data-en="Register for a course or workshop. All materials and equipment are included in the fee" data-fr="Inscrivez-vous à un cours ou atelier. Tout le matériel et l'équipement sont inclus dans les frais">Register for a course or workshop. All materials and equipment are included in the fee</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">🔧</div>
+                    <h4 data-en="3. Create" data-fr="3. Créer">3. Create</h4>
+                    <p data-en="Learn by doing! Build real projects with professional tools guided by expert instructors" data-fr="Apprenez en faisant ! Construisez de vrais projets avec des outils professionnels guidés par des instructeurs experts">Learn by doing! Build real projects with professional tools guided by expert instructors</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">🏆</div>
+                    <h4 data-en="4. Showcase" data-fr="4. Présenter">4. Showcase</h4>
+                    <p data-en="Present your creation, earn your certificate, and take home everything you built!" data-fr="Présentez votre création, obtenez votre certificat et ramenez tout ce que vous avez construit !">Present your creation, earn your certificate, and take home everything you built!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGES -->
+    <section class="ages" id="ages">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <span>👦👧</span>
+                    <span data-en="AGE GROUPS" data-fr="GROUPES D'ÂGE">AGE GROUPS</span>
+                </div>
+                <h2 class="section-title" data-en="Programs for Every Young Maker" data-fr="Des Programmes pour Chaque Jeune Maker">Programs for Every Young Maker</h2>
+            </div>
+            <div class="ages-grid">
+                <div class="age-card fade-in">
+                    <div class="age-range">🧒 10–15 <span data-en="years" data-fr="ans">years</span></div>
+                    <h3 data-en="Young Makers" data-fr="Jeunes Makers">Young Makers</h3>
+                    <p data-en="Our core programs for curious minds! From 3D printing and graphic design to electronics, robotics, and sustainability — no prior experience needed for most courses." data-fr="Nos programmes principaux pour les esprits curieux ! De l'impression 3D et du design graphique à l'électronique, la robotique et la durabilité — aucune expérience préalable requise pour la plupart des cours.">Our core programs for curious minds! From 3D printing and graphic design to electronics, robotics, and sustainability — no prior experience needed for most courses.</p>
+                    <div class="age-courses">
+                        <span class="age-course-tag">C1 — 3D Printing</span>
+                        <span class="age-course-tag">C2 — Fusion 360</span>
+                        <span class="age-course-tag">C3 — Graphic Design</span>
+                        <span class="age-course-tag">C5 — Fusion Advanced</span>
+                        <span class="age-course-tag">C6 — Recycling</span>
+                        <span class="age-course-tag">W1 — Electronics</span>
+                        <span class="age-course-tag">W2 — AI Robot</span>
+                    </div>
+                </div>
+                <div class="age-card fade-in">
+                    <div class="age-range">🧑‍🎓 16–18 <span data-en="years" data-fr="ans">years</span></div>
+                    <h3 data-en="Advanced Makers" data-fr="Makers Avancés">Advanced Makers</h3>
+                    <p data-en="Ready for a real engineering challenge? Build a custom drone from scratch, learn to fly it, and prepare for the official EU A1/A3 drone pilot license. Students keep their completed drone!" data-fr="Prêt pour un vrai défi d'ingénierie ? Construisez un drone personnalisé de zéro, apprenez à le piloter et préparez la licence officielle de pilote de drone EU A1/A3. Les élèves gardent leur drone terminé !">Ready for a real engineering challenge? Build a custom drone from scratch, learn to fly it, and prepare for the official EU A1/A3 drone pilot license. Students keep their completed drone!</p>
+                    <div class="age-courses">
+                        <span class="age-course-tag">C4 — Drone Building & A1/A3 License</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPMENT (4 cards only) -->
+    <section class="equipment" id="equipment">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <span>🏭</span>
+                    <span data-en="OUR EQUIPMENT" data-fr="NOTRE ÉQUIPEMENT">OUR EQUIPMENT</span>
+                </div>
+                <h2 class="section-title" data-en="Professional-Grade Tools for Young Makers" data-fr="Outils de Qualité Professionnelle pour Jeunes Makers">Professional-Grade Tools for Young Makers</h2>
+                <p class="section-subtitle" data-en="We invest in the best equipment so students learn on the same tools used by professionals worldwide." data-fr="Nous investissons dans le meilleur équipement pour que les élèves apprennent sur les mêmes outils utilisés par les professionnels du monde entier.">We invest in the best equipment so students learn on the same tools used by professionals worldwide.</p>
+            </div>
+            <div class="equipment-grid">
+                <div class="equip-card fade-in">
+                    <span class="emoji">🖨️</span>
+                    <h4 data-en="BambuLab 3D Printers" data-fr="Imprimantes 3D BambuLab">BambuLab 3D Printers</h4>
+                    <p data-en="5 professional FDM printers (A1, P1S, P2S) — fast, reliable, multi-material capable" data-fr="5 imprimantes FDM professionnelles (A1, P1S, P2S) — rapides, fiables, multi-matériaux">5 professional FDM printers (A1, P1S, P2S) — fast, reliable, multi-material capable</p>
+                </div>
+                <div class="equip-card fade-in">
+                    <span class="emoji">🔧</span>
+                    <h4 data-en="Soldering Stations" data-fr="Stations de Soudure">Soldering Stations</h4>
+                    <p data-en="4 professional soldering stations for electronics and drone assembly projects" data-fr="4 stations de soudure professionnelles pour les projets d'électronique et d'assemblage de drones">4 professional soldering stations for electronics and drone assembly projects</p>
+                </div>
+                <div class="equip-card fade-in">
+                    <span class="emoji">♻️</span>
+                    <h4 data-en="Recycling Equipment" data-fr="Équipement de Recyclage">Recycling Equipment</h4>
+                    <p data-en="Plastic shredder and filament extruder for our circular economy program" data-fr="Broyeur de plastique et extrudeuse de filament pour notre programme d'économie circulaire">Plastic shredder and filament extruder for our circular economy program</p>
+                </div>
+                <div class="equip-card fade-in">
+                    <span class="emoji">🤖</span>
+                    <h4 data-en="Electronics Kits" data-fr="Kits Électroniques">Electronics Kits</h4>
+                    <p data-en="Arduino, ESP32, sensors, servos, displays — complete kits students take home" data-fr="Arduino, ESP32, capteurs, servos, écrans — kits complets que les élèves emportent">Arduino, ESP32, sensors, servos, displays — complete kits students take home</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="safety" id="safety">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <span>🛡️</span>
+                    <span data-en="SAFETY FIRST" data-fr="LA SÉCURITÉ D'ABORD">SAFETY FIRST</span>
+                </div>
+                <h2 class="section-title" data-en="Your Child's Safety is Our Priority" data-fr="La Sécurité de Votre Enfant est Notre Priorité">Your Child's Safety is Our Priority</h2>
+                <p class="section-subtitle" data-en="Every session follows strict safety protocols with professional supervision at all times." data-fr="Chaque session suit des protocoles de sécurité stricts avec une supervision professionnelle en permanence.">Every session follows strict safety protocols with professional supervision at all times.</p>
+            </div>
+            <div class="safety-grid">
+                <div class="safety-card fade-in">
+                    <span class="emoji">👨‍🏫</span>
+                    <h4 data-en="Constant Supervision" data-fr="Supervision Constante">Constant Supervision</h4>
+                    <p data-en="Lead Instructor + Assistant at every session. Small class sizes (5–12 students) ensure individual attention." data-fr="Instructeur principal + Assistant à chaque session. Petites classes (5–12 élèves) pour une attention individuelle.">Lead Instructor + Assistant at every session. Small class sizes (5–12 students) ensure individual attention.</p>
+                </div>
+                <div class="safety-card fade-in">
+                    <span class="emoji">🥽</span>
+                    <h4 data-en="Protective Equipment" data-fr="Équipement de Protection">Protective Equipment</h4>
+                    <p data-en="Safety glasses, heat-resistant gloves, ear protection — all provided. Mandatory safety quizzes before operating equipment." data-fr="Lunettes de sécurité, gants résistants à la chaleur, protection auditive — tout est fourni. Quiz de sécurité obligatoires avant d'utiliser l'équipement.">Safety glasses, heat-resistant gloves, ear protection — all provided. Mandatory safety quizzes before operating equipment.</p>
+                </div>
+                <div class="safety-card fade-in">
+                    <span class="emoji">🌬️</span>
+                    <h4 data-en="Air Quality & Fire Safety" data-fr="Qualité de l'Air & Sécurité Incendie">Air Quality & Fire Safety</h4>
+                    <p data-en="HEPA air purifiers, smoke detectors, fire suppression systems, and proper ventilation throughout the lab." data-fr="Purificateurs d'air HEPA, détecteurs de fumée, systèmes d'extinction incendie et ventilation adéquate dans tout le laboratoire.">HEPA air purifiers, smoke detectors, fire suppression systems, and proper ventilation throughout the lab.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="newsletter">
+        <h2 data-en="📬 Stay in the Loop!" data-fr="📬 Restez Informé !">📬 Stay in the Loop!</h2>
+        <p data-en="Subscribe to our newsletter for program updates, workshop announcements, maker tips, and early enrollment access." data-fr="Abonnez-vous à notre newsletter pour les mises à jour des programmes, les annonces d'ateliers, les conseils maker et l'accès anticipé aux inscriptions.">Subscribe to our newsletter for program updates, workshop announcements, maker tips, and early enrollment access.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" id="newsletter-email" placeholder="your.email@example.com" data-en-placeholder="your.email@example.com" data-fr-placeholder="votre.email@exemple.com" required>
+            <button type="submit" class="btn-newsletter" data-en="✉️ Subscribe" data-fr="✉️ S'abonner">✉️ Subscribe</button>
+        </form>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <h2 data-en="Ready to Build the Future? 🚀" data-fr="Prêt à Construire le Futur ? 🚀">Ready to Build the Future? 🚀</h2>
+        <p data-en="Maker's Labs ASBL is ready to launch. Contact us to learn more about our programs, partnership opportunities, or to support our mission." data-fr="Maker's Labs ASBL est prêt à se lancer. Contactez-nous pour en savoir plus sur nos programmes, les opportunités de partenariat ou pour soutenir notre mission.">Maker's Labs ASBL is ready to launch. Contact us to learn more about our programs, partnership opportunities, or to support our mission.</p>
+        <a href="mailto:info@makerslabs.eu" class="btn btn-primary" data-en="📧 Contact Us" data-fr="📧 Contactez-Nous">📧 Contact Us</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Maker's Labs ASBL</h3>
+                <p data-en="A non-profit makerspace in Luxembourg dedicated to empowering young people through hands-on STEM education, 3D printing, electronics, robotics, and sustainability." data-fr="Un espace maker à but non lucratif au Luxembourg dédié à l'autonomisation des jeunes à travers l'éducation STEM pratique, l'impression 3D, l'électronique, la robotique et la durabilité.">A non-profit makerspace in Luxembourg dedicated to empowering young people through hands-on STEM education, 3D printing, electronics, robotics, and sustainability.</p>
+                <div class="social-label" data-en="Join us on social media 👋" data-fr="Rejoignez-nous sur les réseaux sociaux 👋">Join us on social media 👋</div>
+                <div class="social-links">
+                    <a href="https://facebook.com/makerslabs" target="_blank" rel="noopener" class="social-link" title="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/makerslabs" target="_blank" rel="noopener" class="social-link" title="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/company/makerslabs" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://youtube.com/@makerslabs" target="_blank" rel="noopener" class="social-link" title="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="https://tiktok.com/@makerslabs" target="_blank" rel="noopener" class="social-link" title="TikTok">
+                        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 data-en="Courses" data-fr="Cours">Courses</h4>
+                <ul>
+                    <li><a href="#">C1 — 3D Printing</a></li>
+                    <li><a href="#">C2 — Fusion 360</a></li>
+                    <li><a href="#">C3 — Graphic Design</a></li>
+                    <li><a href="#">C4 — Drone Building</a></li>
+                    <li><a href="#">C5 — Fusion Advanced</a></li>
+                    <li><a href="#">C6 — Recycling</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-en="Workshops" data-fr="Ateliers">Workshops</h4>
+                <ul>
+                    <li><a href="#">W1 — Electronics</a></li>
+                    <li><a href="#">W2 — AI Robot</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:info@makerslabs.eu">info@makerslabs.eu</a></li>
+                    <li><a href="#" data-en="Luxembourg 🇱🇺" data-fr="Luxembourg 🇱🇺">Luxembourg 🇱🇺</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Maker's Labs ASBL. <span data-en="All rights reserved." data-fr="Tous droits réservés.">All rights reserved.</span></span>
+            <span data-en="Non-Profit Organization — Luxembourg" data-fr="Organisation à But Non Lucratif — Luxembourg">Non-Profit Organization — Luxembourg</span>
+        </div>
+    </footer>
+
+    <!-- DEMO BANNER -->
+    <div class="demo-banner">
+        <span class="emoji">⚠️</span>
+        <span data-en="DEMO WEBSITE — This is a preview draft for project presentation purposes" data-fr="SITE DÉMO — Ceci est un brouillon de prévisualisation à des fins de présentation du projet">DEMO WEBSITE — This is a preview draft for project presentation purposes</span>
+        <span class="emoji">⚠️</span>
+    </div>
+
+    <script>
+        // Language Toggle
+        let currentLang = 'en';
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.trim() === lang.toUpperCase());
+            });
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                const text = el.getAttribute('data-' + lang);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+
+            // Handle placeholder translations for newsletter
+            const emailInput = document.getElementById('newsletter-email');
+            if (emailInput) {
+                const placeholderAttr = 'data-' + lang + '-placeholder';
+                const placeholder = emailInput.getAttribute(placeholderAttr);
+                if (placeholder) emailInput.placeholder = placeholder;
+            }
+        }
+
+        // Newsletter handler
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            const subject = encodeURIComponent('Newsletter Subscription - Maker\'s Labs');
+            const body = encodeURIComponent('Hello,\n\nI would like to subscribe to the Maker\'s Labs newsletter.\n\nEmail: ' + email + '\n\nThank you!');
+            window.location.href = 'mailto:info@makerslabs.eu?subject=' + subject + '&body=' + body;
+            document.getElementById('newsletter-email').value = '';
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Mobile menu (basic toggle)
+        function toggleMobile() {
+            const links = document.querySelector('.nav-links');
+            if (links.style.display === 'flex') {
+                links.style.display = 'none';
+            } else {
+                links.style.display = 'flex';
+                links.style.flexDirection = 'column';
+                links.style.position = 'absolute';
+                links.style.top = '72px';
+                links.style.left = '0';
+                links.style.right = '0';
+                links.style.background = 'white';
+                links.style.padding = '1rem 2rem';
+                links.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+                links.style.gap = '1rem';
+            }
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
