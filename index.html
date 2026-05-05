@@ -375,6 +375,25 @@
             justify-content: center;
         }
 
+        .hero-photo-container {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-photo-container img {
+            width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 2;
+            border-radius: var(--radius-lg, 24px);
+            box-shadow: 0 20px 50px rgba(43, 181, 178, 0.25);
+            object-fit: cover;
+        }
+
         .hero-logo-bg {
             position: absolute;
             inset: 0;
@@ -402,6 +421,29 @@
             margin-top: 2.5rem;
             padding-top: 2rem;
             border-top: 1px solid rgba(43, 181, 178, 0.15);
+        }
+
+        .hero-slogan {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-top: 2.5rem;
+            text-align: left;
+            color: var(--dark);
+        }
+
+        .hero-slogan .highlight {
+            background: linear-gradient(135deg, var(--teal), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-slogan .highlight-purple {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .stat-item {
@@ -472,9 +514,15 @@
 
         .mission-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 4rem;
             align-items: center;
+        }
+
+        .mission-text {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         .mission-text h2 {
@@ -489,18 +537,17 @@
         }
 
         .mission-paragraph {
-            font-size: 1.05rem;
+            font-size: 2.2rem;
             color: var(--gray);
-            line-height: 1.9;
+            line-height: 1.4;
             margin-bottom: 1.5rem;
+            font-weight: 700;
         }
 
         .mission-paragraph.emphasis {
-            font-size: 1.1rem;
+            font-size: 2.2rem;
             color: var(--dark-soft);
-            font-weight: 600;
-            border-left: 4px solid var(--teal);
-            padding-left: 1.5rem;
+            font-weight: 700;
             margin: 2rem 0;
         }
 
@@ -1357,6 +1404,7 @@
             .nav-links { display: none; }
             .mobile-menu-btn { display: block; }
             .hero h1 { font-size: 2.2rem; }
+            .hero-slogan { font-size: 2.2rem; }
             .section-title { font-size: 1.8rem; }
             .programs-grid { grid-template-columns: 1fr; }
             .ages-grid { grid-template-columns: 1fr; }
@@ -1421,10 +1469,6 @@
         </div>
         <div class="hero-content">
             <div class="hero-text">
-                <div class="hero-badge">
-                    <span class="emoji">🇱🇺</span>
-                    <span data-en="Non-Profit ASBL — Luxembourg" data-fr="ASBL à but non lucratif — Luxembourg">Non-Profit ASBL — Luxembourg</span>
-                </div>
                 <h1>
                     <span data-en="Empowering Young" data-fr="Donner aux jeunes">Empowering Young</span><br>
                     <span class="highlight" data-en="Makers" data-fr="Makers">Makers</span>
@@ -1456,11 +1500,17 @@
                         <div class="stat-label" data-en="Hands-On" data-fr="Pratique">Hands-On</div>
                     </div>
                 </div>
+                <h2 class="hero-slogan">
+                    <span data-en="From" data-fr="De">From</span>
+                    <span class="highlight" data-en="Consumers" data-fr="Consommateurs">Consumers</span><br>
+                    <span data-en="to" data-fr="à">to</span>
+                    <span class="highlight-purple" data-en="Creators" data-fr="Créateurs">Creators</span>
+                </h2>
             </div>
             <div class="hero-visual">
-                <div class="hero-logo-container">
+                <div class="hero-photo-container">
                     <div class="hero-logo-bg"></div>
-                    <img src="logo.png" alt="Maker's Labs Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;font-size:6rem;position:relative;z-index:2&quot;>🔧🌱🚀</div>'">
+                    <img src="makers-labs-hero.jpeg" alt="Young makers using 3D printers and building robotics projects at Maker's Labs">
                 </div>
             </div>
         </div>
@@ -1522,20 +1572,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="mission-visual">
-                    <div class="mission-image-card">
-                        <span class="big-emoji">🧑‍🔬</span>
-                        <div class="caption" data-en="From Consumers to Creators" data-fr="De Consommateurs à Créateurs">From Consumers to Creators</div>
-                        <div class="floating-badge top-right">
-                            <span>🌱</span>
-                            <span data-en="Eco-Friendly" data-fr="Éco-Responsable">Eco-Friendly</span>
-                        </div>
-                        <div class="floating-badge bottom-left">
-                            <span>⭐</span>
-                            <span data-en="Ages 10–18" data-fr="10–18 ans">Ages 10–18</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -1579,7 +1615,7 @@
                         <div class="program-skills">
                             <span class="skill-tag">TinkerCAD</span>
                             <span class="skill-tag purple">Fusion 360</span>
-                            <span class="skill-tag green">Bambu Studio</span>
+                            <span class="skill-tag green">3D Printers</span>
                             <span class="skill-tag">PLA/PETG/TPU</span>
                         </div>
                     </div>
@@ -1587,7 +1623,7 @@
                         <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C1%20-%203D%20Printing%20for%20Young%20Makers&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C1%20-%203D%20Printing%20for%20Young%20Makers%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20C1%20-%203D%20Printing%20for%20Young%20Makers&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C1%20-%203D%20Printing%20for%20Young%20Makers%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1616,7 +1652,7 @@
                         <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C2%20-%20Fusion%20360%20for%203D%20Printing&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C2%20-%20Fusion%20360%20for%203D%20Printing%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20C2%20-%20Fusion%20360%20for%203D%20Printing&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C2%20-%20Fusion%20360%20for%203D%20Printing%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1646,7 +1682,7 @@
                         <div class="program-price">€400 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C3%20-%20Graphic%20Design%20for%203D%20Printing&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C3%20-%20Graphic%20Design%20for%203D%20Printing%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20C3%20-%20Graphic%20Design%20for%203D%20Printing&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C3%20-%20Graphic%20Design%20for%203D%20Printing%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1676,7 +1712,7 @@
                         <div class="program-price">€700 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C4%20-%20Drone%20Building%20%26%20A1%2FA3%20License&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C4%20-%20Drone%20Building%20%26%20A1%2FA3%20License%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20C4%20-%20Drone%20Building%20%26%20A1%2FA3%20License&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C4%20-%20Drone%20Building%20%26%20A1%2FA3%20License%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1705,7 +1741,7 @@
                         <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C5%20-%20Fusion%20360%20Advanced&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C5%20-%20Fusion%20360%20Advanced%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20C5%20-%20Fusion%20360%20Advanced&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C5%20-%20Fusion%20360%20Advanced%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1735,7 +1771,7 @@
                         <div class="program-price">€500 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20C6%20-%20Plastic%20Recycling%20%26%20Sustainability&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C6%20-%20Plastic%20Recycling%20%26%20Sustainability%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20C6%20-%20Plastic%20Recycling%20%26%20Sustainability&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20C6%20-%20Plastic%20Recycling%20%26%20Sustainability%20course.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1765,7 +1801,7 @@
                         <div class="program-price">€450 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20W1%20-%20Simplified%20Electronics%20Workshop&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20W1%20-%20Simplified%20Electronics%20Workshop.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20W1%20-%20Simplified%20Electronics%20Workshop&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20W1%20-%20Simplified%20Electronics%20Workshop.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1795,7 +1831,7 @@
                         <div class="program-price">€400 <span data-en="/student" data-fr="/élève">/student</span></div>
                         <div class="program-card-actions">
                             <a href="#" class="btn btn-primary btn-sm" data-en="Learn More" data-fr="En Savoir Plus">Learn More</a>
-                            <a href="mailto:info@makerslabs.eu?subject=Enrollment%20Request%20-%20W2%20-%20AI%20Desk%20Robot%20Build&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20W2%20-%20AI%20Desk%20Robot%20Build%20workshop.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
+                            <a href="mailto:info@makerslabs.lu?subject=Enrollment%20Request%20-%20W2%20-%20AI%20Desk%20Robot%20Build&body=Hello%2C%0A%0AI%20would%20like%20to%20enroll%20in%20the%20W2%20-%20AI%20Desk%20Robot%20Build%20workshop.%0A%0AStudent%20Name%3A%0AAge%3A%0AParent%2FGuardian%20Name%3A%0APhone%3A%0A%0AThank%20you!" class="btn btn-enroll btn-sm" data-en="Enroll Now" data-fr="S'inscrire">Enroll Now</a>
                         </div>
                     </div>
                 </div>
@@ -1928,8 +1964,8 @@
             <div class="equipment-grid">
                 <div class="equip-card fade-in">
                     <span class="emoji">🖨️</span>
-                    <h4 data-en="BambuLab 3D Printers" data-fr="Imprimantes 3D BambuLab">BambuLab 3D Printers</h4>
-                    <p data-en="5 professional FDM printers (A1, P1S, P2S) — fast, reliable, multi-material capable" data-fr="5 imprimantes FDM professionnelles (A1, P1S, P2S) — rapides, fiables, multi-matériaux">5 professional FDM printers (A1, P1S, P2S) — fast, reliable, multi-material capable</p>
+                    <h4 data-en="3D Printers" data-fr="Imprimantes 3D">3D Printers</h4>
+                    <p data-en="5 professional FDM printers — fast, reliable, multi-material capable" data-fr="5 imprimantes FDM professionnelles — rapides, fiables, multi-matériaux">5 professional FDM printers — fast, reliable, multi-material capable</p>
                 </div>
                 <div class="equip-card fade-in">
                     <span class="emoji">🔧</span>
@@ -1995,7 +2031,7 @@
     <section class="cta" id="contact">
         <h2 data-en="Ready to Build the Future? 🚀" data-fr="Prêt à Construire le Futur ? 🚀">Ready to Build the Future? 🚀</h2>
         <p data-en="Maker's Labs ASBL is ready to launch. Contact us to learn more about our programs, partnership opportunities, or to support our mission." data-fr="Maker's Labs ASBL est prêt à se lancer. Contactez-nous pour en savoir plus sur nos programmes, les opportunités de partenariat ou pour soutenir notre mission.">Maker's Labs ASBL is ready to launch. Contact us to learn more about our programs, partnership opportunities, or to support our mission.</p>
-        <a href="mailto:info@makerslabs.eu" class="btn btn-primary" data-en="📧 Contact Us" data-fr="📧 Contactez-Nous">📧 Contact Us</a>
+        <a href="mailto:info@makerslabs.lu" class="btn btn-primary" data-en="📧 Contact Us" data-fr="📧 Contactez-Nous">📧 Contact Us</a>
     </section>
 
     <!-- FOOTER -->
@@ -2044,7 +2080,7 @@
             <div>
                 <h4>Contact</h4>
                 <ul>
-                    <li><a href="mailto:info@makerslabs.eu">info@makerslabs.eu</a></li>
+                    <li><a href="mailto:info@makerslabs.lu">info@makerslabs.lu</a></li>
                     <li><a href="#" data-en="Luxembourg 🇱🇺" data-fr="Luxembourg 🇱🇺">Luxembourg 🇱🇺</a></li>
                 </ul>
             </div>
@@ -2099,7 +2135,7 @@
             const email = document.getElementById('newsletter-email').value;
             const subject = encodeURIComponent('Newsletter Subscription - Maker\'s Labs');
             const body = encodeURIComponent('Hello,\n\nI would like to subscribe to the Maker\'s Labs newsletter.\n\nEmail: ' + email + '\n\nThank you!');
-            window.location.href = 'mailto:info@makerslabs.eu?subject=' + subject + '&body=' + body;
+            window.location.href = 'mailto:info@makerslabs.lu?subject=' + subject + '&body=' + body;
             document.getElementById('newsletter-email').value = '';
         }
 
